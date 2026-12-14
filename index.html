@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diagnóstico de 60 segundos — Studio Manicure</title>
+<style>
+  :root { --bg:#14080d; --card:#241018; --bd:#3d2430; --txt:#fdf2f4; --mut:#d4a3b0; --acc:#fb7185; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at top,#3b1220,var(--bg) 55%); color:var(--txt); }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px 48px; }
+  .bar { height:7px; background:#2a1520; border-radius:99px; margin:12px 0 18px; }
+  .bar span { display:block; height:100%; width:0; background:linear-gradient(90deg,#fb7185,#e11d48); border-radius:99px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:22px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 8px; }
+  p { color:var(--mut); }
+  button.opt { display:block; width:100%; text-align:left; margin:8px 0; padding:12px 14px; border-radius:12px; border:1px solid var(--bd); background:#1a0c12; color:var(--txt); cursor:pointer; font-size:15px; }
+  button.opt:hover { border-color:var(--acc); }
+  img { width:100%; border-radius:12px; margin:12px 0; }
+  a.cta { display:inline-block; margin-top:12px; background:linear-gradient(135deg,#fb7185,#e11d48); color:#3f0210; font-weight:800; text-decoration:none; padding:12px 16px; border-radius:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>Studio Manicure · teste de 60 segundos</div>
+  <div class="bar"><span id="bar"></span></div>
+  <div class="card" id="box"></div>
+</div>
+<script>
+const NEXT = "oferta.html";
+const Q = [
+  { q: "Como o preço do serviço nasce hoje?", opts: [
+    ["Eu copio o valor da colega ou do grupo", "preco", 20],
+    ["Eu estimo no feeling", "preco", 12],
+    ["Eu separo material, hora e taxa", "ok", 0]
+  ]},
+  { q: "Na última semana, quantos horários furaram sem aviso?", opts: [
+    ["3 ou mais", "furo", 20],
+    ["1 ou 2", "furo", 10],
+    ["Nenhum", "ok", 0]
+  ]},
+  { q: "Você confirma o horário no dia anterior?", opts: [
+    ["Quase nunca", "furo", 16],
+    ["Só quando lembro", "furo", 8],
+    ["Sim, com uma mensagem padrão", "ok", 0]
+  ]},
+  { q: "Você sabe quem deveria voltar para manutenção?", opts: [
+    ["Não tenho lista com data", "retorno", 18],
+    ["Lembro de algumas de cabeça", "retorno", 8],
+    ["Tenho data da última visita anotada", "ok", 0]
+  ]},
+  { q: "O material do serviço entra no preço?", opts: [
+    ["Não separo o gasto por serviço", "preco", 16],
+    ["Uso um chute igual para todos", "preco", 8],
+    ["Anoto o que se gasta em cada um", "ok", 0]
+  ]},
+  { q: "O que mais esvazia a sua cadeira?", opts: [
+    ["Preço que não cobre o trabalho", "preco", 10],
+    ["Furo e remarcação em cima da hora", "furo", 10],
+    ["Cliente que some depois do ciclo", "retorno", 10]
+  ]}
+];
+let step = 0;
+let score = 0;
+const hits = { preco: 0, furo: 0, retorno: 0 };
+function draw() {
+  document.getElementById("bar").style.width = Math.round((step / Q.length) * 100) + "%";
+  const box = document.getElementById("box");
+  if (step >= Q.length) return result(box);
+  const item = Q[step];
+  box.innerHTML = "<h1>" + item.q + "</h1><p>Pergunta " + (step + 1) + " de " + Q.length + "</p>";
+  item.opts.forEach(function (o) {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.textContent = o[0];
+    b.onclick = function () {
+      score += o[2];
+      if (o[1] !== "ok") hits[o[1]] += o[2];
+      step += 1;
+      draw();
+    };
+    box.appendChild(b);
+  });
+}
+function result(box) {
+  document.getElementById("bar").style.width = "100%";
+  let perfil = "Operação para organizar";
+  let gargalo = "preco";
+  let best = 0;
+  Object.keys(hits).forEach(function (k) {
+    if (hits[k] > best) { best = hits[k]; gargalo = k; }
+  });
+  if (gargalo === "preco") perfil = "Preço sem piso de custo";
+  if (gargalo === "furo") perfil = "Agenda furada";
+  if (gargalo === "retorno") perfil = "Retorno sem lista";
+  const s = Math.max(8, Math.min(96, score));
+  box.innerHTML = "<h1>" + perfil + "</h1><p>Pontuação " + s + " de 100. Quanto maior, mais a operação depende de memória e de preço copiado. O próximo passo é ver a conta no seu número, não uma média de mercado.</p>" +
+    "<a class='cta' href='" + NEXT + "?perfil=" + encodeURIComponent(perfil) + "&score=" + s + "&gargalo=" + gargalo + "'>Ver o plano para este diagnóstico</a>";
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio Manicure Lucrativa — preço, retorno e agenda</title>
+<style>
+  :root { --bg:#14080d; --card:#241018; --bd:#3d2430; --txt:#fdf2f4; --mut:#d4a3b0; --acc:#fb7185; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,sans-serif; background:#14080d; color:var(--txt); }
+  a { color:#fecdd3; }
+  .banner { display:none; background:#3b1220; border-bottom:1px solid #fb7185; padding:12px 16px; text-align:center; }
+  .wrap { max-width:980px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:34px; line-height:1.15; margin:8px 0; }
+  .lead { color:var(--mut); font-size:18px; }
+  .hero { width:100%; border-radius:16px; margin:16px 0; }
+  .cta { display:inline-block; background:linear-gradient(135deg,#fb7185,#e11d48); color:#3f0210; font-weight:800; text-decoration:none; padding:14px 18px; border-radius:12px; margin-right:8px; }
+  .sec { display:inline-block; color:#fff; border:1px solid var(--bd); padding:12px 14px; border-radius:12px; text-decoration:none; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:18px; margin:16px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  label { display:block; color:var(--mut); font-size:13px; margin-bottom:8px; }
+  input { width:100%; margin-top:4px; padding:8px; border-radius:8px; border:1px solid var(--bd); background:#1a0c12; color:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--bd); padding:8px; text-align:left; }
+  th { background:#3b1220; }
+  .price { font-size:36px; margin:0; }
+  .ethic { border-left:4px solid #fbbf24; }
+  details { background:#1a0c12; border-radius:10px; padding:10px 12px; margin:8px 0; }
+</style>
+</head>
+<body>
+<div class="banner" id="quizBanner"></div>
+<div class="wrap">
+  <p>Gestão de estúdio de unhas · pagamento único · sem mensalidade</p>
+  <h1>Calcule o piso do serviço, chame quem sumiu e confirme o horário antes do furo.</h1>
+  <p class="lead">Ferramenta offline para manicure que já atende. A conta usa o seu material, a sua hora e a taxa do cartão. Não é curso de esmaltação e não promete faturamento.</p>
+  <img class="hero" src="criativos/capa-hero-16x9.jpg" alt="Mesa de manicure em luz natural" />
+  <p><a class="cta" href="#oferta">Ver o que entra por R$ 67</a> <a class="sec" href="index.html">Fazer o teste de 60s</a></p>
+
+  <div class="card">
+    <h2>Conta ao vivo — um serviço de 60 minutos</h2>
+    <p>Piso = (custo da hora × 1 + material) ÷ (1 − taxa). A margem fica por sua conta no app completo.</p>
+    <div class="grid">
+      <label>Custos fixos + pró-labore no mês (R$)<input id="base" type="number" value="3300"></label>
+      <label>Horas em que você atende no mês<input id="horas" type="number" value="80"></label>
+      <label>Material deste serviço (R$)<input id="mat" type="number" value="8"></label>
+      <label>Taxa do cartão (%)<input id="taxa" type="number" value="4"></label>
+    </div>
+    <p>Custo da hora: <strong id="h"></strong> · Piso deste serviço: <strong id="p"></strong></p>
+    <p class="lead">Se o preço de hoje está abaixo do piso, a conta diz que hora e material não fecham. Isso não diz quanto a cliente aceita pagar.</p>
+  </div>
+
+  <img class="hero" src="criativos/antes-depois-16x9.jpg" alt="Mesa desorganizada ao lado de mesa preparada" />
+
+  <div class="card">
+    <h2>O que este pacote faz e o que ele não faz</h2>
+    <table>
+      <tr><th></th><th>Videoaula de unha</th><th>Planilha solta</th><th>Este portal</th></tr>
+      <tr><td>Técnica de esmaltação</td><td>É o foco usual</td><td>Não</td><td>Não substitui formação técnica</td></tr>
+      <tr><td>Piso com material, hora e taxa</td><td>Aula, se houver</td><td>Você monta a fórmula</td><td>Calculadora offline pronta</td></tr>
+      <tr><td>Alerta de retorno 15/21 dias</td><td>Raro</td><td>Manual</td><td>Lista com data real</td></tr>
+      <tr><td>Texto de confirmação 24h</td><td>Às vezes no bônus</td><td>Não</td><td>Quatro mensagens editáveis</td></tr>
+      <tr><td>Funciona sem internet</td><td>Não</td><td>Depende do arquivo</td><td>Sim, no navegador</td></tr>
+      <tr><td>Promessa de renda</td><td>Comum no mercado</td><td>—</td><td>Não fazemos</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="oferta">
+    <p class="price">R$ 67</p>
+    <p>Pagamento único. Acesso ao manual editorial, ao portal de 6 abas, à planilha e ao calendário de 21 dias.</p>
+    <ul>
+      <li>Aba 1 — preço e lucro por serviço</li>
+      <li>Aba 2 — retorno de 15/21 dias</li>
+      <li>Aba 3 — WhatsApp de confirmação, sinal e remarcação</li>
+      <li>Aba 4 — 21 ações de agenda</li>
+      <li>Aba 5 — checklist da mesa</li>
+      <li>Aba 6 — backup JSON e certificado operacional</li>
+    </ul>
+    <h3>Atalho opcional no checkout — R$ 27</h3>
+    <p>30 stories de agenda aberta e 25 mensagens para reativar quem passou do ciclo. Texto pronto para copiar. Não completa um “curso faltando”: o portal principal já calcula e avisa.</p>
+    <p><a class="cta" href="#garantia">Quero Acesso Vitalício por R$ 67 →</a></p>
+    <p class="lead">Pagamento único com acesso imediato e garantia incondicional de 7 dias.</p>
+  </div>
+
+  <div class="card ethic" id="garantia">
+    <h2>Teto ético e garantia</h2>
+    <p>Gestão, precificação e mensagens para quem já trabalha com unhas. Sem promessa de agenda lotada, sem valor de faturamento com foco total na sua execução prática desde o Dia 1. A prova é a calculadora nesta página e no app.</p>
+    <p>Garantia incondicional de 7 dias corridos (CDC Art. 49), pedida na plataforma. Canal de suporte: e-mail oficial informado na confirmação da compra. Não substitui regra sanitária do seu município.</p>
+  </div>
+
+  <div class="card">
+    <h2>Perguntas diretas</h2>
+    <details><summary>Serve para quem está começando a esmaltar?</summary><p>Não é aula de técnica. Serve para quem já atende e quer preço, confirmação e retorno organizados.</p></details>
+    <details><summary>O app precisa de internet?</summary><p>Não. Abra o HTML no Chrome ou no Edge. Os dados ficam no navegador deste aparelho. Exporte o JSON para não perder.</p></details>
+    <details><summary>O piso é o preço que eu devo cobrar?</summary><p>É o chão da conta com os números que você digitou. Cobrar acima depende da cliente, do bairro e do serviço. Cobrar abaixo do piso, nesta fórmula, não cobre hora, material e taxa.</p></details>
+    <details><summary>Posso desistir?</summary><p>Sim, em até 7 dias após a compra, pela plataforma, diretamente na plataforma de compra.</p></details>
+  </div>
+</div>
+<script>
+function calc() {
+  const base = parseFloat(document.getElementById("base").value) || 0;
+  const horas = Math.max(1, parseFloat(document.getElementById("horas").value) || 1);
+  const mat = parseFloat(document.getElementById("mat").value) || 0;
+  const taxa = (parseFloat(document.getElementById("taxa").value) || 0) / 100;
+  const hora = base / horas;
+  const custo = hora + mat;
+  const div = 1 - taxa;
+  const piso = div > 0.05 ? custo / div : custo;
+  const br = function (n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  document.getElementById("h").textContent = br(hora);
+  document.getElementById("p").textContent = br(piso);
+}
+["base", "horas", "mat", "taxa"].forEach(function (id) { document.getElementById(id).oninput = calc; });
+calc();
+(function () {
+  const p = new URLSearchParams(location.search);
+  if (!p.get("perfil")) return;
+  const b = document.getElementById("quizBanner");
+  b.style.display = "block";
+  b.innerHTML = "Diagnóstico: <strong>" + p.get("perfil") + "</strong> · índice " + (p.get("score") || "-") + "/100. A conta abaixo usa os seus números, não uma média.";
+})();
+</script>
+</body>
+</html>
